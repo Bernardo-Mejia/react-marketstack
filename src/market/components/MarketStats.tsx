@@ -14,7 +14,7 @@ export const MarketStats = ({ bars }: { bars: MarketstackData[] }) => {
   const last = bars[bars.length - 1]; // el más reciente
 
   const max = Math.max(...bars.map((b) => b.high));
-  const min = Math.max(...bars.map((b) => b.low));
+  const min = Math.min(...bars.map((b) => b.low));
   const avgVolume = bars.reduce((sum, b) => sum + b.volume, 0) / bars.length;
   const change = ((last.close - first.close) / first.close) * 100;
   const isUp = change >= 0;
@@ -35,7 +35,10 @@ export const MarketStats = ({ bars }: { bars: MarketstackData[] }) => {
 
       <CustomStatCard label="Máximo" value={`$${fmt(max)}`} />
       <CustomStatCard label="Mínimo" value={`$${fmt(min)}`} />
-      <CustomStatCard label="Vol. promedio" value={`$${fmt(avgVolume)}`} />
+      <CustomStatCard
+        label="Vol. promedio"
+        value={`${(avgVolume / 1e6).toFixed(1)}M`}
+      />
     </section>
   );
 };
