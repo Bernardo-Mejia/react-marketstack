@@ -4,17 +4,19 @@ import { Marketheader } from "./market/components/MarketHeader";
 import { MarketNav } from "./market/components/MarketNav";
 import type { DateRange } from "react-day-picker";
 import { subMonths } from "date-fns";
-// import {
-//   Area,
-//   AreaChart,
-//   Bar,
-//   BarChart,
-//   CartesianGrid,
-//   ResponsiveContainer,
-//   Tooltip,
-//   XAxis,
-//   YAxis,
-// } from "recharts";
+import {
+  Area,
+  AreaChart,
+  Bar,
+  BarChart,
+  CartesianGrid,
+  ResponsiveContainer,
+  Tooltip,
+  XAxis,
+  YAxis,
+} from "recharts";
+import type { IMarketstackResponse } from "./market/interfaces/IMarketstackResponse";
+import { mockMarketstack } from "./mockup/Marketstack.data";
 
 const SYMBOLS: string[] = ["AAPL", "MSFT", "NVDA", "TSLA", "AMZN", "GOOGL"];
 
@@ -25,7 +27,8 @@ export const MarketApp = () => {
     const hoy = new Date();
     return { from: subMonths(hoy, 1), to: hoy };
   });
-
+  const [marketstackData, setMarketstackData] =
+    useState<IMarketstackResponse[]>();
   const handleSearch = (query: string) => {
     if (query.length === 0 || symbols.includes(query)) return;
 
@@ -42,7 +45,9 @@ export const MarketApp = () => {
   };
 
   useEffect(() => {
+    setMarketstackData([]);
     console.log("Consultaría:", selectedSymbol, dateRange);
+    setMarketstackData(mockMarketstack);
   }, [selectedSymbol, dateRange]);
 
   // return <h1>Primeros pasos</h1>;
@@ -59,6 +64,61 @@ export const MarketApp = () => {
           onPressSymbol={handleSymbolClicked}
           onDateSelected={handleDateSelected}
         />
+
+        {/* Charts */}
+        <section className="mt-6 rounded-xl border border-border bg-card p-5">
+          <h2 className="mb-4 text-sm uppercase tracking-widest text-muted-foreground">
+            Precio de cierre
+          </h2>
+          <div className="h-80">
+            <ResponsiveContainer>
+              <AreaChart data={marketstackData}>
+                <defs>
+                  <linearGradient id="g" x1="0" y1="0" x2="0" y2="1">
+                    <stop
+                      offset="0%"
+                      stopColor="var(--primary)"
+                      stopOpacity={0.4}
+                    />
+                    <stop
+                      offset="100%"
+                      stopColor="var(--primary)"
+                      stopOpacity={0}
+                    />
+                  </linearGradient>
+                </defs>
+                <CartesianGrid stroke="var(--border)" vertical={false} />
+                <XAxis
+                  dataKey="date"
+                  stroke="var(--muted-foreground)"
+                  fontSize={11}
+                  tickFormatter={(d: string) => d.slice(5)}
+                />
+                <YAxis
+                  stroke="var(--muted-foreground)"
+                  fontSize={11}
+                  domain={["auto", "auto"]}
+                  width={60}
+                />
+                <Tooltip
+                  contentStyle={{
+                    background: "var(--popover)",
+                    border: "1px solid var(--border)",
+                    color: "var(--foreground)",
+                  }}
+                />
+                <Area
+                  type="monotone"
+                  dataKey="close"
+                  name="Cierre"
+                  stroke="var(--primary)"
+                  strokeWidth={2}
+                  fill="url(#g)"
+                />
+              </AreaChart>
+            </ResponsiveContainer>
+          </div>
+        </section>
 
         {/* Footer */}
         <CustomFooter FooterText="Datos de fin de día vía Marketstack · Proyecto de portafolio" />
