@@ -10,6 +10,7 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
+import { subMonths } from "date-fns";
 
 interface Props {
   Symbols: string[];
@@ -17,9 +18,12 @@ interface Props {
 }
 
 export const MarketNav = ({ Symbols, onPressSymbol }: Props) => {
-  const [date, setDate] = useState<DateRange | undefined>({
-    from: new Date(new Date().getFullYear(), 0, 20),
-    to: addDays(new Date(new Date().getFullYear(), 0, 20), 20),
+  const [date, setDate] = useState<DateRange | undefined>(() => {
+    const hoy = new Date();
+    return {
+      from: subMonths(hoy, 1),
+      to: hoy,
+    };
   });
 
   const handleTermSelected = (symbol: string) => onPressSymbol(symbol);
