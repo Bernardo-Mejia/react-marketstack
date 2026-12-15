@@ -13,13 +13,17 @@ import {
 
 interface Props {
   Symbols: string[];
+  onPressSymbol: (symbol: string) => void;
 }
 
-export const MarketNav = ({ Symbols }: Props) => {
+export const MarketNav = ({ Symbols, onPressSymbol }: Props) => {
   const [date, setDate] = useState<DateRange | undefined>({
     from: new Date(new Date().getFullYear(), 0, 20),
     to: addDays(new Date(new Date().getFullYear(), 0, 20), 20),
   });
+
+  const handleTermSelected = (symbol: string) => onPressSymbol(symbol);
+
   return (
     <>
       <nav className="mt-6 flex flex-wrap gap-2">
@@ -62,7 +66,9 @@ export const MarketNav = ({ Symbols }: Props) => {
         </Field>
 
         {Symbols.map((sym) => (
-          <Button key={sym}>{sym}</Button>
+          <Button onClick={() => handleTermSelected(sym)} key={sym}>
+            {sym}
+          </Button>
         ))}
       </nav>
     </>
