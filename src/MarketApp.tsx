@@ -76,7 +76,14 @@ export const MarketApp = () => {
         />
 
         {/* TODO: Charts */}
-        <PriceChart bars={bars} />
+        <PriceChart
+          bars={bars}
+          config={{ close: { label: "Cierre", color: "#a3e635" } }}
+        />
+        <PriceChart
+          bars={bars}
+          config={{ open: { label: "Apertura", color: "#a3e635" } }}
+        />
 
         {/* Footer */}
         <CustomFooter FooterText="Datos de fin de día vía Marketstack · Proyecto de portafolio" />
