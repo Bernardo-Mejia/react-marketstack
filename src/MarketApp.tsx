@@ -4,21 +4,12 @@ import { Marketheader } from "./market/components/MarketHeader";
 import { MarketNav } from "./market/components/MarketNav";
 import type { DateRange } from "react-day-picker";
 import { subMonths } from "date-fns";
-// import {
-//   Area,
-//   AreaChart,
-//   Bar,
-//   BarChart,
-//   CartesianGrid,
-//   ResponsiveContainer,
-//   Tooltip,
-//   XAxis,
-//   YAxis,
-// } from "recharts";
+
 import type { IMarketstackResponse } from "./market/interfaces/IMarketstackResponse";
 import { mockMarketstack } from "./mockup/Marketstack.data";
 import { PriceChart } from "./market/components/PriceChart";
 import { VolumeChart } from "./market/components/VolumeChart";
+import { MarketStats } from "./market/components/MarketStats";
 
 const SYMBOLS: string[] = ["AAPL", "MSFT", "NVDA", "TSLA", "AMZN", "GOOGL"];
 
@@ -70,6 +61,9 @@ export const MarketApp = () => {
           onPressSymbol={handleSymbolClicked}
           onDateSelected={handleDateSelected}
         />
+
+        {/* Card */}
+        <MarketStats bars={bars} />
 
         {/* Charts */}
         <PriceChart
