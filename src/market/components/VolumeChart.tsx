@@ -13,26 +13,33 @@ import type { MarketstackData } from "../interfaces/IMarketstackResponse";
 
 interface Props {
   bars: MarketstackData[];
-  dataKey: "open" | "high" | "low" | "close";
-  label: string;
-  color: string;
+  label?: string;
+  color?: string;
 }
 
-export const VolumeChart = ({ bars, dataKey, label, color }: Props) => {
-  const config: ChartConfig = { [dataKey]: { label, color } };
-  const colorVar = `var(--color-${dataKey})`;
+export const VolumeChart = ({
+  bars,
+  label = "Volumen",
+  color = "#3541e6",
+}: Props) => {
+  const config: ChartConfig = { volume: { label, color } };
   return (
-    <ChartContainer config={config} className="aspect-auto h-56 w-full">
-      <BarChart data={bars}>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="date" tickFormatter={(d: string) => d.slice(5)} />
-        <YAxis
-          width={60}
-          tickFormatter={(d: number) => `${(d / 1e6).toFixed(0)}M`}
-        />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <Bar dataKey={dataKey} fill={colorVar} radius={2} />
-      </BarChart>
-    </ChartContainer>
+    <section className="mt-6 rounded-xl border border-border bg-card p-5">
+      <h2 className="mb-4 text-sm uppercase tracking-widest text-muted-foreground">
+        {label}
+      </h2>
+      <ChartContainer config={config} className="aspect-auto h-56 w-full">
+        <BarChart data={bars}>
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="date" tickFormatter={(d: string) => d.slice(5)} />
+          <YAxis
+            width={60}
+            tickFormatter={(d: number) => `${(d / 1e6).toFixed(0)}M`}
+          />
+          <ChartTooltip content={<ChartTooltipContent />} />
+          <Bar dataKey="volume" fill="var(--color-volume)" radius={2} />
+        </BarChart>
+      </ChartContainer>
+    </section>
   );
 };

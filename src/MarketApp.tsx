@@ -48,7 +48,6 @@ export const MarketApp = () => {
   };
 
   useEffect(() => {
-    setMarketstackData([]);
     console.log("Consultaría:", selectedSymbol, dateRange);
     setMarketstackData(mockMarketstack);
   }, [selectedSymbol, dateRange]);
@@ -72,19 +71,15 @@ export const MarketApp = () => {
           onDateSelected={handleDateSelected}
         />
 
-        {/* TODO: Charts */}
+        {/* Charts */}
         <PriceChart
           bars={bars}
           dataKey="close"
           label="Cierre"
           color="#a3e635"
         />
-        <VolumeChart
-          bars={bars}
-          label="Apertura"
-          color="#3541e6"
-          dataKey="low"
-        />
+
+        <VolumeChart bars={bars} />
 
         {/* Footer */}
         <CustomFooter FooterText="Datos de fin de día vía Marketstack · Proyecto de portafolio" />

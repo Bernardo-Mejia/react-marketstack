@@ -7,10 +7,6 @@ import {
 } from "@/components/ui/chart";
 import type { MarketstackData } from "../interfaces/IMarketstackResponse";
 
-// const config: ChartConfig = {
-//   close: { label: "Cierre", color: "#a3e635" },
-// };
-
 interface Props {
   bars: MarketstackData[];
   dataKey: "open" | "high" | "low" | "close";
@@ -22,20 +18,25 @@ export const PriceChart = ({ bars, dataKey, label, color }: Props) => {
   const config: ChartConfig = { [dataKey]: { label, color } };
   const colorVar = `var(--color-${dataKey})`;
   return (
-    <ChartContainer config={config} className="aspect-auto h-80 w-full">
-      <AreaChart data={bars}>
-        <CartesianGrid vertical={false} />
-        <XAxis dataKey="date" tickFormatter={(d: string) => d.slice(5)} />
-        <YAxis domain={["auto", "auto"]} width={60} />
-        <ChartTooltip content={<ChartTooltipContent />} />
-        <Area
-          type="monotone"
-          dataKey={dataKey}
-          stroke={colorVar}
-          fill={colorVar}
-          fillOpacity={0.2}
-        />
-      </AreaChart>
-    </ChartContainer>
+    <section className="mt-6 rounded-xl border border-border bg-card p-5">
+      <h2 className="mb-4 text-sm uppercase tracking-widest text-muted-foreground">
+        {label}
+      </h2>
+      <ChartContainer config={config} className="aspect-auto h-80 w-full">
+        <AreaChart data={bars}>
+          <CartesianGrid vertical={false} />
+          <XAxis dataKey="date" tickFormatter={(d: string) => d.slice(5)} />
+          <YAxis domain={["auto", "auto"]} width={60} />
+          <ChartTooltip content={<ChartTooltipContent />} />
+          <Area
+            type="monotone"
+            dataKey={dataKey}
+            stroke={colorVar}
+            fill={colorVar}
+            fillOpacity={0.2}
+          />
+        </AreaChart>
+      </ChartContainer>
+    </section>
   );
 };
