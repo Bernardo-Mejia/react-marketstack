@@ -1,10 +1,10 @@
 import { useState } from "react";
 import { Button } from "@/components/ui/button";
-import { addDays, format } from "date-fns";
+import { format } from "date-fns";
 import { CalendarIcon } from "lucide-react";
 import { type DateRange } from "react-day-picker";
 import { Calendar } from "@/components/ui/calendar";
-import { Field, FieldLabel } from "@/components/ui/field";
+import { Field } from "@/components/ui/field";
 import {
   Popover,
   PopoverContent,
@@ -12,14 +12,28 @@ import {
 } from "@/components/ui/popover";
 import { subMonths } from "date-fns";
 
-export const CustomDatePicker = () => {
+interface Props {
+  numberOfMonths: number;
+  onDateSelected: (date: DateRange | undefined) => void;
+}
+
+const hoy = new Date();
+const currentData: DateRange | undefined = {
+  from: subMonths(hoy, 1),
+  to: hoy,
+};
+
+export const CustomDatePicker = ({ numberOfMonths, onDateSelected }: Props) => {
   const [date, setDate] = useState<DateRange | undefined>(() => {
-    const hoy = new Date();
-    return {
-      from: subMonths(hoy, 1),
-      to: hoy,
-    };
+    onDateSelected(currentData);
+    return currentData;
   });
+
+  const handleDateSelected = (dateSelected: DateRange | undefined) => {
+    setDate(dateSelected);
+    onDateSelected(dateSelected);
+  };
+
   return (
     <Field className="mx-auto w-60">
       {/* <FieldLabel htmlFor="date-picker-range">Date Picker Range</FieldLabel> */}
@@ -52,8 +66,8 @@ export const CustomDatePicker = () => {
             mode="range"
             defaultMonth={date?.from}
             selected={date}
-            onSelect={setDate}
-            numberOfMonths={2}
+            onSelect={handleDateSelected}
+            numberOfMonths={numberOfMonths}
           />
         </PopoverContent>
       </Popover>

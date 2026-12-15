@@ -2,6 +2,7 @@ import { useState } from "react";
 import { CustomFooter } from "./components/shared/CustomFooter";
 import { Marketheader } from "./market/components/MarketHeader";
 import { MarketNav } from "./market/components/MarketNav";
+import type { DateRange } from "react-day-picker";
 // import {
 //   Area,
 //   AreaChart,
@@ -26,6 +27,10 @@ export const MarketApp = () => {
     setSymbols([query, ...symbols].splice(0, 6));
   };
 
+  const handleDateSelected = (dateSelected: DateRange | undefined) => {
+    console.log(dateSelected);
+  };
+
   const handleSymbolClicked = (symbol: string) => {
     console.log(symbol);
   };
@@ -38,7 +43,11 @@ export const MarketApp = () => {
         <Marketheader onQuery={handleSearch} />
 
         {/* Navbar */}
-        <MarketNav Symbols={symbols} onPressSymbol={handleSymbolClicked} />
+        <MarketNav
+          Symbols={symbols}
+          onPressSymbol={handleSymbolClicked}
+          onDateSelected={handleDateSelected}
+        />
 
         {/* Footer */}
         <CustomFooter FooterText="Datos de fin de día vía Marketstack · Proyecto de portafolio" />
