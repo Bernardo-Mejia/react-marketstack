@@ -13,12 +13,14 @@ import type { MarketstackData } from "../interfaces/IMarketstackResponse";
 
 interface Props {
   bars: MarketstackData[];
-  config: ChartConfig;
+  dataKey: "open" | "high" | "low" | "close";
+  label: string;
+  color: string;
 }
 
-export const PriceChart = ({ bars, config }: Props) => {
-  const color: string = `var(--color-${Object.keys(config)[0]})`;
-  console.log(color);
+export const PriceChart = ({ bars, dataKey, label, color }: Props) => {
+  const config: ChartConfig = { [dataKey]: { label, color } };
+  const colorVar = `var(--color-${dataKey})`;
   return (
     <ChartContainer config={config} className="aspect-auto h-80 w-full">
       <AreaChart data={bars}>
@@ -28,9 +30,9 @@ export const PriceChart = ({ bars, config }: Props) => {
         <ChartTooltip content={<ChartTooltipContent />} />
         <Area
           type="monotone"
-          dataKey={Object.keys(config)[0]}
-          stroke={color}
-          fill={color}
+          dataKey={dataKey}
+          stroke={colorVar}
+          fill={colorVar}
           fillOpacity={0.2}
         />
       </AreaChart>

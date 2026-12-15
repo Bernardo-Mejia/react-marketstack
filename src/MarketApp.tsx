@@ -15,10 +15,7 @@ import { subMonths } from "date-fns";
 //   XAxis,
 //   YAxis,
 // } from "recharts";
-import type {
-  IMarketstackResponse,
-  MarketstackData,
-} from "./market/interfaces/IMarketstackResponse";
+import type { IMarketstackResponse } from "./market/interfaces/IMarketstackResponse";
 import { mockMarketstack } from "./mockup/Marketstack.data";
 import { PriceChart } from "./market/components/PriceChart";
 
@@ -33,7 +30,7 @@ export const MarketApp = () => {
   });
   const [marketstackData, setMarketstackData] =
     useState<IMarketstackResponse[]>();
-  const [bars, setBars] = useState<MarketstackData[]>([]);
+
   const handleSearch = (query: string) => {
     if (query.length === 0 || symbols.includes(query)) return;
 
@@ -53,12 +50,11 @@ export const MarketApp = () => {
     setMarketstackData([]);
     console.log("Consultaría:", selectedSymbol, dateRange);
     setMarketstackData(mockMarketstack);
-    setBars(
-      (marketstackData?.[0]?.data ?? [])
-        .map((b) => ({ ...b, date: b.date.slice(0, 10) })) // "2026-12-14"
-        .reverse(),
-    );
   }, [selectedSymbol, dateRange]);
+
+  const bars = (marketstackData?.[0]?.data ?? [])
+    .map((b) => ({ ...b, date: b.date.slice(0, 10) }))
+    .reverse();
 
   // return <h1>Primeros pasos</h1>;
   return (
@@ -78,11 +74,15 @@ export const MarketApp = () => {
         {/* TODO: Charts */}
         <PriceChart
           bars={bars}
-          config={{ close: { label: "Cierre", color: "#a3e635" } }}
+          dataKey="close"
+          label="Cierre"
+          color="#a3e635"
         />
         <PriceChart
           bars={bars}
-          config={{ open: { label: "Apertura", color: "#a3e635" } }}
+          label="Apertura"
+          color="#3541e6"
+          dataKey="open"
         />
 
         {/* Footer */}
