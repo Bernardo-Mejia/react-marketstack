@@ -1,8 +1,9 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { CustomFooter } from "./components/shared/CustomFooter";
 import { Marketheader } from "./market/components/MarketHeader";
 import { MarketNav } from "./market/components/MarketNav";
 import type { DateRange } from "react-day-picker";
+import { subMonths } from "date-fns";
 // import {
 //   Area,
 //   AreaChart,
@@ -19,21 +20,30 @@ const SYMBOLS: string[] = ["AAPL", "MSFT", "NVDA", "TSLA", "AMZN", "GOOGL"];
 
 export const MarketApp = () => {
   const [symbols, setSymbols] = useState<string[]>(SYMBOLS);
+  const [selectedSymbol, setSelectedSymbol] = useState<string>(SYMBOLS[0]);
+  const [dateRange, setDateRange] = useState<DateRange | undefined>(() => {
+    const hoy = new Date();
+    return { from: subMonths(hoy, 1), to: hoy };
+  });
 
   const handleSearch = (query: string) => {
-    console.log(query);
     if (query.length === 0 || symbols.includes(query)) return;
 
     setSymbols([query, ...symbols].splice(0, 6));
+    setSelectedSymbol(query);
   };
 
   const handleDateSelected = (dateSelected: DateRange | undefined) => {
-    console.log(dateSelected);
+    setDateRange(dateSelected);
   };
 
   const handleSymbolClicked = (symbol: string) => {
-    console.log(symbol);
+    setSelectedSymbol(symbol);
   };
+
+  useEffect(() => {
+    console.log("Consultaría:", selectedSymbol, dateRange);
+  }, [selectedSymbol, dateRange]);
 
   // return <h1>Primeros pasos</h1>;
   return (
@@ -45,6 +55,7 @@ export const MarketApp = () => {
         {/* Navbar */}
         <MarketNav
           Symbols={symbols}
+          firstDate={dateRange}
           onPressSymbol={handleSymbolClicked}
           onDateSelected={handleDateSelected}
         />

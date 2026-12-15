@@ -10,29 +10,19 @@ import {
   PopoverContent,
   PopoverTrigger,
 } from "@/components/ui/popover";
-import { subMonths } from "date-fns";
 
 interface Props {
   numberOfMonths: number;
+  firstDate: DateRange | undefined;
   onDateSelected: (date: DateRange | undefined) => void;
 }
 
-const hoy = new Date();
-const currentData: DateRange | undefined = {
-  from: subMonths(hoy, 1),
-  to: hoy,
-};
-
-export const CustomDatePicker = ({ numberOfMonths, onDateSelected }: Props) => {
-  const [date, setDate] = useState<DateRange | undefined>(() => {
-    onDateSelected(currentData);
-    return currentData;
-  });
-
-  const handleDateSelected = (dateSelected: DateRange | undefined) => {
-    setDate(dateSelected);
-    onDateSelected(dateSelected);
-  };
+export const CustomDatePicker = ({
+  numberOfMonths,
+  firstDate,
+  onDateSelected,
+}: Props) => {
+  const [date] = useState<DateRange | undefined>(firstDate);
 
   return (
     <Field className="mx-auto w-60">
@@ -66,7 +56,7 @@ export const CustomDatePicker = ({ numberOfMonths, onDateSelected }: Props) => {
             mode="range"
             defaultMonth={date?.from}
             selected={date}
-            onSelect={handleDateSelected}
+            onSelect={onDateSelected}
             numberOfMonths={numberOfMonths}
           />
         </PopoverContent>

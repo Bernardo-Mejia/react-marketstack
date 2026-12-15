@@ -4,12 +4,14 @@ import type { DateRange } from "react-day-picker";
 
 interface Props {
   Symbols: string[];
+  firstDate: DateRange | undefined;
   onPressSymbol: (symbol: string) => void;
   onDateSelected: (dateSelected: DateRange | undefined) => void;
 }
 
 export const MarketNav = ({
   Symbols,
+  firstDate,
   onPressSymbol,
   onDateSelected,
 }: Props) => {
@@ -21,6 +23,7 @@ export const MarketNav = ({
     <>
       <nav className="mt-6 flex flex-wrap gap-2">
         <CustomDatePicker
+          firstDate={firstDate}
           onDateSelected={handleDateSelected}
           numberOfMonths={2}
         />
