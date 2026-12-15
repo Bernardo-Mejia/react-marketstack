@@ -18,6 +18,7 @@ import { subMonths } from "date-fns";
 import type { IMarketstackResponse } from "./market/interfaces/IMarketstackResponse";
 import { mockMarketstack } from "./mockup/Marketstack.data";
 import { PriceChart } from "./market/components/PriceChart";
+import { VolumeChart } from "./market/components/VolumeChart";
 
 const SYMBOLS: string[] = ["AAPL", "MSFT", "NVDA", "TSLA", "AMZN", "GOOGL"];
 
@@ -78,11 +79,11 @@ export const MarketApp = () => {
           label="Cierre"
           color="#a3e635"
         />
-        <PriceChart
+        <VolumeChart
           bars={bars}
           label="Apertura"
           color="#3541e6"
-          dataKey="open"
+          dataKey="low"
         />
 
         {/* Footer */}
