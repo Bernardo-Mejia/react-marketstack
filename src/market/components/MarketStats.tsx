@@ -1,11 +1,6 @@
 import { CustomStatCard } from "@/components/shared/CustomStatCard";
 import type { MarketstackData } from "../interfaces/IMarketstackResponse";
-
-const fmt = (n: number) =>
-  n.toLocaleString("es-MX", {
-    minimumFractionDigits: 2,
-    maximumFractionDigits: 2,
-  });
+import { fmt } from "@/lib/format";
 
 export const MarketStats = ({ bars }: { bars: MarketstackData[] }) => {
   if (bars.length === 0) return null;

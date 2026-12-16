@@ -10,6 +10,7 @@ import { mockMarketstack } from "./mockup/Marketstack.data";
 import { PriceChart } from "./market/components/PriceChart";
 import { VolumeChart } from "./market/components/VolumeChart";
 import { MarketStats } from "./market/components/MarketStats";
+import { SessionsTable } from "./market/components/SessionsTable";
 
 const SYMBOLS: string[] = ["AAPL", "MSFT", "NVDA", "TSLA", "AMZN", "GOOGL"];
 
@@ -73,7 +74,10 @@ export const MarketApp = () => {
           color="#a3e635"
         />
 
-        <VolumeChart bars={bars} />
+        <div className="mt-6 grid gap-6 lg:grid-cols-2">
+          <VolumeChart bars={bars} />
+          <SessionsTable bars={bars} />
+        </div>
 
         {/* Footer */}
         <CustomFooter FooterText="Datos de fin de día vía Marketstack · Proyecto de portafolio" />
