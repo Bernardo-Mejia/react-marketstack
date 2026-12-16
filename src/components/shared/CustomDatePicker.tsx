@@ -13,16 +13,16 @@ import {
 
 interface Props {
   numberOfMonths: number;
-  firstDate: DateRange | undefined;
+  date: DateRange | undefined;
   onDateSelected: (date: DateRange | undefined) => void;
 }
 
 export const CustomDatePicker = ({
   numberOfMonths,
-  firstDate,
+  date,
   onDateSelected,
 }: Props) => {
-  const [date] = useState<DateRange | undefined>(firstDate);
+  // const [date,] = useState<DateRange | undefined>(firstDate);
 
   return (
     <Field className="mx-auto w-60">
@@ -54,6 +54,7 @@ export const CustomDatePicker = ({
         <PopoverContent className="w-auto p-0" align="start">
           <Calendar
             mode="range"
+            resetOnSelect
             defaultMonth={date?.from}
             selected={date}
             onSelect={onDateSelected}

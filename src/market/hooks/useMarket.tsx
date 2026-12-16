@@ -2,12 +2,8 @@ import { useEffect, useState } from "react";
 
 import type { DateRange } from "react-day-picker";
 import { format, subMonths } from "date-fns";
-import type {
-  IMarketstackResponse,
-  MarketstackData,
-} from "../interfaces/IMarketstackResponse";
+import type { MarketstackData } from "../interfaces/IMarketstackResponse";
 import { getMarketstatsByQuery } from "../services/get-marketstats-by-query.actions";
-import { mockMarketstack } from "@/mockup/Marketstack.data";
 
 const SYMBOLS: string[] = ["AAPL", "MSFT", "NVDA", "TSLA", "AMZN", "GOOGL"];
 

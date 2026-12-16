@@ -23,7 +23,7 @@ export const MarketNav = ({
     <>
       <nav className="mt-6 flex flex-wrap gap-2">
         <CustomDatePicker
-          firstDate={firstDate}
+          date={firstDate}
           onDateSelected={handleDateSelected}
           numberOfMonths={2}
         />
