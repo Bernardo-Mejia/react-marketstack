@@ -1,8 +1,12 @@
 import { useEffect, useState } from "react";
 
 import type { DateRange } from "react-day-picker";
-import { subMonths } from "date-fns";
-import type { IMarketstackResponse } from "../interfaces/IMarketstackResponse";
+import { format, subMonths } from "date-fns";
+import type {
+  IMarketstackResponse,
+  MarketstackData,
+} from "../interfaces/IMarketstackResponse";
+import { getMarketstatsByQuery } from "../services/get-marketstats-by-query.actions";
 import { mockMarketstack } from "@/mockup/Marketstack.data";
 
 const SYMBOLS: string[] = ["AAPL", "MSFT", "NVDA", "TSLA", "AMZN", "GOOGL"];
@@ -14,8 +18,7 @@ export const useMarket = () => {
     const hoy = new Date();
     return { from: subMonths(hoy, 1), to: hoy };
   });
-  const [marketstackData, setMarketstackData] =
-    useState<IMarketstackResponse[]>();
+  const [marketstackData, setMarketstackData] = useState<MarketstackData[]>();
 
   const handleSearch = (query: string) => {
     if (query.length === 0 || symbols.includes(query)) return;
@@ -32,12 +35,25 @@ export const useMarket = () => {
     setSelectedSymbol(symbol);
   };
 
+  const getMarketStatsData = async (dateFrom: string, dateTo: string) => {
+    const response: MarketstackData[] = await getMarketstatsByQuery(
+      selectedSymbol,
+      dateFrom,
+      dateTo,
+    );
+    if (!response) return;
+
+    setMarketstackData(response);
+  };
+
   useEffect(() => {
-    console.log("Consultaría:", selectedSymbol, dateRange);
-    setMarketstackData(mockMarketstack);
+    if (!dateRange?.from || !dateRange?.to) return;
+    const dateFrom = format(dateRange.from, "yyyy-MM-dd");
+    const dateTo = format(dateRange.to, "yyyy-MM-dd");
+    getMarketStatsData(dateFrom, dateTo);
   }, [selectedSymbol, dateRange]);
 
-  const bars = (marketstackData?.[0]?.data ?? [])
+  const bars = (marketstackData ?? [])
     .map((b) => ({ ...b, date: b.date.slice(0, 10) }))
     .reverse();
 
